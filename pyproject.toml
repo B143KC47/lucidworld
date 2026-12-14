@@ -57,7 +57,8 @@ all = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/B143KC47/lucidworld"
+Homepage = "https://b143kc47.github.io/lucidworld/"
+Documentation = "https://b143kc47.github.io/lucidworld/"
 Repository = "https://github.com/B143KC47/lucidworld"
 "Interactive Lab" = "https://lucid-gemma.lovable.app"
 "Hugging Face Models" = "https://huggingface.co/BlackCat1337"
