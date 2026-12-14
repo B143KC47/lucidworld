@@ -15,8 +15,8 @@ def _extract_relative_paths(markdown_text: str) -> list[str]:
         target = m.group(1).strip()
         if not target.startswith(("http://", "https://", "mailto:", "#")):
             found.append(target)
-    # HTML img/a attributes: src="..." or href="..."
-    for m in re.finditer(r'(?:src|href)="([^"#\s]+)"', markdown_text):
+    # HTML img/a/source attributes: src="...", srcset="...", or href="..."
+    for m in re.finditer(r'(?:srcset|src|href)="([^"#\s]+)"', markdown_text):
         target = m.group(1).strip()
         if not target.startswith(("http://", "https://", "mailto:", "#")):
             found.append(target)

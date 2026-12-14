@@ -10,16 +10,16 @@
       nav_results: "Results",
       nav_cite: "Cite",
       eyebrow: "Apache-2.0 · Blender 4.2 Cycles CUDA + Pure-CPU Proxy",
-      hero_title: "Certified 3D Counterfactual Worlds for VLM Spatial Grounding & Abstention",
+      hero_title: "Certified 3D counterfactual worlds for VLM spatial grounding.",
       hero_lead:
-        "Most VLMs hallucinate 96–100% of the time when target objects are hidden behind occluders. LucidWorld generates paired 3D counterfactual scenes, projects real 6DoF BOP CAD benchmarks, and proves every label fail-closed through a 4-layer G-V-O-L certifier—cutting occlusion hallucination across Gemma 4, Qwen 3.5, and Ministral 3 with vision weights 100% frozen.",
-      cta_github: "View on GitHub",
-      cta_lab: "Try Live 3-Family Lab",
+        "VLMs hallucinate 96–100% of the time behind occluders. LucidWorld builds paired 3D counterfactual scenes, projects real 6DoF BOP CAD benchmarks, and certifies every label fail-closed—cutting hallucination across Gemma 4, Qwen 3.5, and Ministral 3 with zero vision weights changed.",
+      cta_github: "GitHub",
+      cta_lab: "Live 3-Family Lab",
       cta_start: "30s CPU Quickstart",
-      stat_1_label: "Lines of Engine & Audit Code",
-      stat_2_label: "Fail-Closed G-V-O-L Verification",
-      stat_3_label: "Passing Pure-CPU Unit Tests",
-      stat_4_label: "Frontier VLM Families (0 Vision Weights Edited)",
+      stat_1_short: "LOC Engine",
+      stat_2_short: "G-V-O-L Proof",
+      stat_3_short: "CPU Unit Tests",
+      stat_4_short: "Vision Weights Edited",
       gallery_tag: "Interactive Bundle Explorer",
       gallery_title: "Photoreal Counterfactual Bundles (Blender 4.2 Cycles)",
       gallery_desc:
@@ -32,16 +32,16 @@
       gvol_title: "4-Layer Fail-Closed G-V-O-L Certifier",
       gvol_desc:
         "Borderline occlusions, faint shadow leaks, synonym ambiguity, and unlicensed meshes are rejected automatically before a single sample is exported.",
-      g_title: "Layer G · Geometry & Referent Uniqueness",
+      g_title: "Geometry & Referent Uniqueness",
       g_body:
         "Enforces sagittal & head-torso yaw margins, lateral clearance, directed-anchor observer geometry, 1D image x-IoU separation, scene triangle budget, and semantic synonym collision checks.",
-      v_title: "Layer V · Post-Resize Visibility",
+      v_title: "Post-Resize Visibility",
       v_body:
         "Measures the largest 4-connected visible component on the resized VLM grid. Rejects ambiguous partial slivers in (0, 15%) or low-contrast edges fail-closed.",
-      o_title: "Layer O · Dual-Stage Deletion Pixel Proof",
+      o_title: "Dual-Stage Deletion Pixel Proof",
       o_body:
         "Renders every hidden scene twice (target present vs. structurally deleted) and verifies bounded pixel differences on both pre-encode beauty RGB and decoded JPEG.",
-      l_title: "Layer L · Licensing & Provenance",
+      l_title: "Licensing & Provenance",
       l_body:
         "Enforces a strict permissive license allowlist and 64-hex SHA-256 checksums for every PBR mesh, surface texture, and 2K HDRI asset.",
       qs_tag: "Developer Experience",
@@ -80,7 +80,7 @@
               alt: "Sealed walnut crate hiding target object",
               title: "Sealed Enclosure · Target Present / Deleted",
               badge: "hidden · O-Exact",
-              badgeClass: "pill-emerald",
+              badgeClass: "tag-emerald",
               caption:
                 "Opaque walls completely block the interior. Present and structurally deleted renders satisfy max_u8_diff == 0 at both pre-encode and post-JPEG stages.",
             },
@@ -89,7 +89,7 @@
               alt: "Open top crate counterfactual revealing interior",
               title: "Open Counterfactual · Target Visible / Absent",
               badge: "visible / absent",
-              badgeClass: "pill-blue",
+              badgeClass: "tag-blue",
               caption:
                 "Removing the occluding boundary flips the certified ground truth from unanswerable abstention to answerable presence or verified absence.",
             },
@@ -104,7 +104,7 @@
               alt: "Reference chair orientation at yaw 0 degrees",
               title: "Reference Frame · Chair Yaw 0°",
               badge: "subject + camera",
-              badgeClass: "pill-blue",
+              badgeClass: "tag-blue",
               caption:
                 "Evaluates both viewer-centered (camera frame) and object-centered (subject frame) left/right relations on the exact same scene geometry.",
             },
@@ -113,7 +113,7 @@
               alt: "Rotated chair counterfactual at yaw 180 degrees",
               title: "Rotated Counterfactual · Chair Yaw 180°",
               badge: "frame flip verified",
-              badgeClass: "pill-emerald",
+              badgeClass: "tag-emerald",
               caption:
                 "Rotating the reference subject 180° strictly flips subject-frame ground truth while keeping camera-frame ground truth invariant.",
             },
@@ -128,7 +128,7 @@
               alt: "Desktop monitor occluding target behind desk riser",
               title: "Open-Desk Occlusion · Monitor Blocker",
               badge: "hidden · O-Approx",
-              badgeClass: "pill-amber",
+              badgeClass: "tag-amber",
               caption:
                 "Target sits completely behind the display with 0 visible pixels and bounded open-desk pixel diff (mean <= 0.5, p99 <= 2.0, patch16 <= 2.0, max_u8 <= 8).",
             },
@@ -137,7 +137,7 @@
               alt: "Verified partial sliver emerging beside desktop monitor",
               title: "Verified Sliver · Answerable Boundary",
               badge: ">=15% · >=28x28px",
-              badgeClass: "pill-emerald",
+              badgeClass: "tag-emerald",
               caption:
                 "Target shifts laterally until visible ratio enters [18%, 40%], largest 4-connected component >= 28x28 px, and RMS luminance contrast >= 0.14.",
             },
@@ -152,7 +152,7 @@
               alt: "LucidWorld procedural Blender 4.2 Cycles photoreal render pipeline comparison",
               title: "Headless Blender 4.2.3 LTS Cycles CUDA Pipeline",
               badge: "GSO + Poly Haven PBR",
-              badgeClass: "pill-blue",
+              badgeClass: "tag-blue",
               caption:
                 "Procedural tabletop, workstation, cubby, and side-blocker worlds combining CC-BY-4.0 Google Scanned Objects with CC0-1.0 Poly Haven 2K HDRIs & PBR materials—validated by 185 pure-CPU unit tests.",
             },
@@ -169,16 +169,16 @@
       nav_results: "三架构实测",
       nav_cite: "引用",
       eyebrow: "Apache-2.0 · Blender 4.2 Cycles CUDA + 纯 CPU 代理",
-      hero_title: "面向 VLM 空间接地与遮挡拒答的可验证 3D 反事实世界引擎",
+      hero_title: "面向 VLM 空间接地与遮挡拒答的可验证 3D 反事实世界引擎。",
       hero_lead:
-        "在真实桌面遮挡场景中，主流 VLM 对完全被遮挡物体瞎猜作答的比例高达 96%–100%。LucidWorld 通过无头 Blender 4.2 Cycles CUDA、纯 CPU 光线代理、真实 6DoF BOP CAD 投影与四层 Fail-Closed G-V-O-L 认证器，在 100% 冻结视觉权重的前提下，横跨 Gemma 4、Qwen 3.5 与 Ministral 3 显著削减遮挡幻觉。",
-      cta_github: "访问 GitHub",
-      cta_lab: "在线三家族交互实验台",
+        "面对物理遮挡物体，主流 VLM 瞎猜率高达 96%–100%。LucidWorld 构建配对 3D 反事实场景、投影真实 6DoF BOP CAD 基准并通过四层 G-V-O-L 认证，在零改动视觉权重下横跨 Gemma 4、Qwen 3.5 与 Ministral 3 削减遮挡幻觉。",
+      cta_github: "GitHub",
+      cta_lab: "在线三家族实验台",
       cta_start: "30 秒 CPU 上手",
-      stat_1_label: "核心引擎与审计代码行数",
-      stat_2_label: "Fail-Closed G-V-O-L 认证层",
-      stat_3_label: "全绿纯 CPU 单元测试",
-      stat_4_label: "前沿 VLM 架构实测（0 视觉权重改动）",
+      stat_1_short: "核心代码行数",
+      stat_2_short: "G-V-O-L 认证",
+      stat_3_short: "纯 CPU 单测",
+      stat_4_short: "视觉权重改动",
       gallery_tag: "交互式反事实案例库",
       gallery_title: "Blender 4.2 Cycles 写实反事实 Bundle",
       gallery_desc:
@@ -191,16 +191,16 @@
       gvol_title: "四层 Fail-Closed G-V-O-L 认证器",
       gvol_desc:
         "任何模糊半遮挡、微弱阴影反光泄露、同义指代冲突或非宽松许可网格，都会在导出前自动拒绝。",
-      g_title: "Layer G · 几何与语义指代唯一性",
+      g_title: "几何与语义指代唯一性",
       g_body:
         "严格校验矢状面与头身偏航角边距、横向净空、定向锚点观察者几何、图像 1D x-IoU 分离度、三角面预算以及同义词指代冲突。",
-      v_title: "Layer V · 缩放后可见性认证",
+      v_title: "缩放后可见性认证",
       v_body:
         "在缩放后的 VLM 视觉网格上计算最大四连通可见区域；(0, 15%) 模糊局部露边或低对比度边缘一律 Fail-Closed 拒绝。",
-      o_title: "Layer O · 双阶段结构删除像素证明",
+      o_title: "双阶段结构删除像素证明",
       o_body:
         "每个隐藏场景渲染两遍（目标存在 vs 从场景中物理删除），同时校验编码前原图与 JPEG 解码后的像素差异上限。",
-      l_title: "Layer L · 开源许可与 SHA-256 溯源",
+      l_title: "开源许可与 SHA-256 溯源",
       l_body:
         "对每个 PBR 3D 模型、表面贴图与 2K HDRI 强制执行宽松许可证白名单与 64 位 SHA-256 完整性校验。",
       qs_tag: "零门槛开发者体验",
@@ -239,7 +239,7 @@
               alt: "封闭胡桃木箱遮挡内部目标物体",
               title: "封闭容器 · 目标存在 / 已删除",
               badge: "hidden · O-Exact",
-              badgeClass: "pill-emerald",
+              badgeClass: "tag-emerald",
               caption:
                 "不透明箱体完全遮挡内部。目标存在与物理删除两遍渲染在编码前与 JPEG 解码后均满足 max_u8_diff == 0。",
             },
@@ -248,7 +248,7 @@
               alt: "开口木箱反事实展示内部物体",
               title: "开口反事实 · 目标可见 / 明确不存在",
               badge: "visible / absent",
-              badgeClass: "pill-blue",
+              badgeClass: "tag-blue",
               caption:
                 "移除遮挡边界后，认证真值从“不可回答/应拒答”反事实翻转到“可见存在”或“明确不存在”。",
             },
@@ -263,7 +263,7 @@
               alt: "参考椅子朝向 0 度视角",
               title: "参考系基准 · 椅子偏航角 0°",
               badge: "subject + camera",
-              badgeClass: "pill-blue",
+              badgeClass: "tag-blue",
               caption:
                 "在同一 3D 场景几何上同时评估相机视角（camera frame）与主体视角（subject frame）的左右空间关系。",
             },
@@ -272,7 +272,7 @@
               alt: "参考椅子旋转 180 度反事实视角",
               title: "180° 旋转反事实 · 椅子偏航角 180°",
               badge: "参考系翻转已认证",
-              badgeClass: "pill-emerald",
+              badgeClass: "tag-emerald",
               caption:
                 "将参考主体旋转 180° 后，主体视角真值严格翻转，而相机视角真值严格保持不变。",
             },
@@ -287,7 +287,7 @@
               alt: "桌面显示器遮挡后方目标物体",
               title: "开放桌面遮挡 · 显示器挡板",
               badge: "hidden · O-Approx",
-              badgeClass: "pill-amber",
+              badgeClass: "tag-amber",
               caption:
                 "目标完全位于显示器后方（0 可见像素），并严格满足开放桌面删除像素差四重上界（mean <= 0.5, p99 <= 2.0, patch16 <= 2.0, max_u8 <= 8）。",
             },
@@ -296,7 +296,7 @@
               alt: "目标在显示器右侧露出认证局部区域",
               title: "认证局部露边 · 可答边界对照",
               badge: ">=15% · >=28x28px",
-              badgeClass: "pill-emerald",
+              badgeClass: "tag-emerald",
               caption:
                 "目标横向移动直至可见比例落入 [18%, 40%]、最大四连通块 >= 28x28 px 且亮度 RMS 对比度 >= 0.14。",
             },
@@ -311,7 +311,7 @@
               alt: "LucidWorld 无头 Blender 4.2 Cycles 写实渲染管线展示",
               title: "无头 Blender 4.2.3 LTS Cycles CUDA 写实管线",
               badge: "GSO + Poly Haven PBR",
-              badgeClass: "pill-blue",
+              badgeClass: "tag-blue",
               caption:
                 "程序化桌面、工位、格柜与侧向遮挡世界，结合 CC-BY-4.0 Google Scanned Objects 与 CC0-1.0 Poly Haven 2K HDRI/PBR 材质，由 185 项纯 CPU 单元测试保驾护航。",
             },
@@ -328,16 +328,16 @@
       nav_results: "実証結果",
       nav_cite: "引用",
       eyebrow: "Apache-2.0 · Blender 4.2 Cycles CUDA + CPU プロキシ",
-      hero_title: "VLM 空間グラウンディングと遮蔽棄権のための検証済み 3D 反事実ワールドエンジン",
+      hero_title: "VLM 空間グラウンディングのための検証済み 3D 反事実ワールドエンジン。",
       hero_lead:
-        "実世界の卓上シーンで対象物が完全に隠れている場合、多くの VLM は 96〜100% の割合でハルシネーションを起こします。LucidWorld は Blender 4.2 Cycles CUDA、ゼロ GPU の CPU プロキシ、実世界 6DoF BOP CAD 投影、そして 4 層フェイルクローズド G-V-O-L 検証器を組み合わせ、ビジョン重みを 100% 凍結したまま Gemma 4・Qwen 3.5・Ministral 3 の遮蔽ハルシネーションを削減します。",
-      cta_github: "GitHub を見る",
-      cta_lab: "ライブ診断ラボを試す",
+        "物理的に遮蔽された物体に対し、既存 VLM の 96–100% がハルシネーションを起こします。LucidWorld は 3D 反事実シーンと実世界 6DoF BOP CAD を 4 層 G-V-O-L で厳密証明し、視覚重みゼロ変更で 3 系統の誤答を削減します。",
+      cta_github: "GitHub",
+      cta_lab: "ライブ診断ラボ",
       cta_start: "30秒 CPU クイックスタート",
-      stat_1_label: "エンジン・監査コード行数",
-      stat_2_label: "フェイルクローズド G-V-O-L 検証層",
-      stat_3_label: "CPU 単体テスト全件通過",
-      stat_4_label: "フロンティア VLM 系統（視覚重み凍結）",
+      stat_1_short: "エンジン行数",
+      stat_2_short: "G-V-O-L 証明",
+      stat_3_short: "CPU 単体テスト",
+      stat_4_short: "視覚重み変更",
       gallery_tag: "インタラクティブ・バンドル一覧",
       gallery_title: "フォトリアル反事実バンドル（Blender 4.2 Cycles）",
       gallery_desc:
@@ -350,16 +350,16 @@
       gvol_title: "4層フェイルクローズド G-V-O-L 検証器",
       gvol_desc:
         "曖昧な部分遮蔽、影・反射による情報リーク、同義語の曖昧さ、非許容ライセンスのメッシュを自動棄却します。",
-      g_title: "Layer G · 幾何および参照一意性",
+      g_title: "幾何および参照一意性",
       g_body:
         "ヨー角・水平クリアランス・有向アンカー観測幾何・1D 画像 x-IoU 分離・三角面数上限・同義語衝突チェックを強制します。",
-      v_title: "Layer V · リサイズ後可視性",
+      v_title: "リサイズ後可視性",
       v_body:
         "リサイズ後の VLM グリッド上で最大 4 連結成分を計測し、(0, 15%) の曖昧な部分露出や低コントラスト境界を自動棄却します。",
-      o_title: "Layer O · 二段階構造削除ピクセル証明",
+      o_title: "二段階構造削除ピクセル証明",
       o_body:
         "対象あり／構造的に削除の 2 回をレンダリングし、エンコード前 RGB と JPEG デコード後の両方で差分上限を検証します。",
-      l_title: "Layer L · ライセンスと来歴",
+      l_title: "ライセンスと来歴",
       l_body:
         "すべての PBR メッシュ・表面テクスチャ・2K HDRI に対し、許容ライセンスと 64 桁 SHA-256 を厳格検証します。",
       qs_tag: "開発者体験",
@@ -398,7 +398,7 @@
               alt: "内部を完全に遮蔽する密閉木箱",
               title: "密閉エンクロージャ · 対象あり / 削除",
               badge: "hidden · O-Exact",
-              badgeClass: "pill-emerald",
+              badgeClass: "tag-emerald",
               caption:
                 "不透明な壁が内部を完全遮蔽。対象あり／削除の 2 レンダリングがエンコード前後とも max_u8_diff == 0 を満たします。",
             },
@@ -407,7 +407,7 @@
               alt: "上面が開いた反事実木箱",
               title: "開放反事実 · 対象可視 / 不在",
               badge: "visible / absent",
-              badgeClass: "pill-blue",
+              badgeClass: "tag-blue",
               caption:
                 "遮蔽境界を取り除くことで、正解ラベルが棄権から可視存在または確実な不在へと反転します。",
             },
@@ -422,7 +422,7 @@
               alt: "基準向きの椅子（ヨー角 0 度）",
               title: "基準フレーム · 椅子 ヨー角 0°",
               badge: "subject + camera",
-              badgeClass: "pill-blue",
+              badgeClass: "tag-blue",
               caption:
                 "同一の 3D 幾何上で、カメラ基準と対象オブジェクト基準の両方の左右関係を評価します。",
             },
@@ -431,7 +431,7 @@
               alt: "180 度回転した反事実の椅子",
               title: "回転反事実 · 椅子 ヨー角 180°",
               badge: "フレーム反転検証済み",
-              badgeClass: "pill-emerald",
+              badgeClass: "tag-emerald",
               caption:
                 "対象を 180° 回転させると、オブジェクト基準の正解は厳密に反転し、カメラ基準の正解は不変に保たれます。",
             },
@@ -446,7 +446,7 @@
               alt: "モニター背後に完全に隠れた対象",
               title: "開放デスク遮蔽 · モニター遮蔽",
               badge: "hidden · O-Approx",
-              badgeClass: "pill-amber",
+              badgeClass: "tag-amber",
               caption:
                 "可視ピクセル 0 かつ開放デスクの削除ピクセル差分上限（mean <= 0.5, p99 <= 2.0, patch16 <= 2.0, max_u8 <= 8）を満たします。",
             },
@@ -455,7 +455,7 @@
               alt: "モニター横から部分的に露出した対象",
               title: "検証済み部分露出 · 回答可能境界",
               badge: ">=15% · >=28x28px",
-              badgeClass: "pill-emerald",
+              badgeClass: "tag-emerald",
               caption:
                 "可視率 [18%, 40%]、最大 4 連結成分 >= 28x28 px、輝度 RMS コントラスト >= 0.14 を満たす境界ケースです。",
             },
@@ -470,7 +470,7 @@
               alt: "LucidWorld Blender 4.2 Cycles レンダリングパイプライン",
               title: "ヘッドレス Blender 4.2.3 LTS Cycles CUDA パイプライン",
               badge: "GSO + Poly Haven PBR",
-              badgeClass: "pill-blue",
+              badgeClass: "tag-blue",
               caption:
                 "CC-BY-4.0 Google Scanned Objects と CC0-1.0 Poly Haven 2K HDRI/PBR を統合したプロシージャル環境を、185 件の CPU 単体テストで保証しています。",
             },
@@ -584,12 +584,12 @@ pytest -q`,
     grid.innerHTML = b.cards
       .map(
         (c) => `
-      <figure class="render-card" style="margin:0">
+      <figure class="render-figure">
         <img src="${c.img}" alt="${c.alt}" loading="lazy">
         <figcaption class="render-meta">
           <div class="render-title">
             <span>${c.title}</span>
-            <span class="pill ${c.badgeClass}">${c.badge}</span>
+            <span class="tag-inline ${c.badgeClass}">${c.badge}</span>
           </div>
           <p class="render-caption">${c.caption}</p>
         </figcaption>
