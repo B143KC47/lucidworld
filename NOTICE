@@ -1,0 +1,29 @@
+LucidWorld
+Copyright 2026 B143KC47
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+External Runtime & Third-Party Asset License Boundaries
+-------------------------------------------------------
+LucidWorld contains zero vendored 3D meshes, HDRIs, or real-world datasets.
+When you invoke external renderers or download third-party datasets at runtime,
+their respective upstream licenses apply:
+
+1. Blender 4.2 LTS (Cycles CUDA headless renderer, GPL-3.0-or-later):
+   Invoked solely as an external CLI process (`blender --background ...`).
+   Rendered images and JSON certificates produced by Blender are unencumbered
+   by the GPL (see https://www.blender.org/about/license/).
+
+2. Google Scanned Objects (Downs et al., ICRA 2022) — CC-BY-4.0.
+3. Poly Haven PBR 3D Models, 2K HDRIs & Surface Textures — CC0-1.0.
+4. BOP Benchmark Datasets (optional Engine B real-3D CAD importer):
+   - HomebrewedDB (Kaskman et al., ICCVW 2019) — CC0-1.0
+   - LINEMOD (Hinterstoisser et al., ACCV 2012) — CC-BY-4.0
+   - T-LESS (Hodan et al., WACV 2017) — CC-BY-4.0
+   - YCB-Video (Xiang et al., RSS 2018) — MIT
+
+Conceptual Inspiration
+----------------------
+The counterfactual spatial-uncertainty formulation was conceptually inspired by
+SPATIALUNCERTAIN (Zhang et al., 2026, arXiv:2605.30557). LucidWorld reuses zero
+rows, images, or code from SPATIALUNCERTAIN.
