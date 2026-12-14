@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="LucidWorld — Certified 3D Counterfactual World Engine">
-  <meta property="og:description" content="Fail-closed 4-layer G-V-O-L pixel certification, Blender 4.2 Cycles CUDA + pure-CPU proxy, and BOP 6DoF engine proven across Gemma 4, Qwen 3.5, and Ministral 3 with vision 100% frozen.">
+  <meta property="og:description" content="Procedural Blender Cycles + real BOP 6DoF scenes, formally verified by a 4-layer G-V-O-L pixel certifier.">
   <meta property="og:url" content="https://b143kc47.github.io/lucidworld/">
   <meta property="og:image" content="https://b143kc47.github.io/lucidworld/assets/old_vs_new_gallery.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -18,14 +18,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Newsreader:wght@600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="LucidWorld home">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/>
           <polyline points="3 7 12 12 21 7"/>
           <line x1="12" y1="12" x2="12" y2="22"/>
@@ -34,11 +34,10 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#bundles" data-i18n="nav_gallery">Bundles</a>
-        <a href="#gvol" data-i18n="nav_gvol">G-V-O-L</a>
+        <a href="#bundles" data-i18n="nav_gallery">Demos</a>
+        <a href="#gvol" data-i18n="nav_gvol">Spec</a>
         <a href="#quickstart" data-i18n="nav_quickstart">Quickstart</a>
         <a href="#results" data-i18n="nav_results">Results</a>
-        <a href="#citation" data-i18n="nav_cite">Cite</a>
       </nav>
 
       <div class="nav-controls">
@@ -48,10 +47,10 @@
           <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日本語</button>
         </div>
         <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme">
-          <svg id="icon-moon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg id="icon-moon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
           </svg>
-          <svg id="icon-sun" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none" aria-hidden="true">
+          <svg id="icon-sun" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <circle cx="12" cy="12" r="5"/>
             <line x1="12" y1="1" x2="12" y2="3"/>
             <line x1="12" y1="21" x2="12" y2="23"/>
@@ -70,44 +69,36 @@
   <main id="top">
     <section class="hero">
       <div class="container">
-        <p class="hero-overline" data-i18n="eyebrow">Apache-2.0 · Blender 4.2 Cycles CUDA + Pure-CPU Proxy</p>
-        <h1 data-i18n="hero_title">Certified 3D counterfactual worlds for VLM spatial grounding.</h1>
+        <p class="hero-kicker" data-i18n="eyebrow">LUCIDWORLD · APACHE-2.0 · BLENDER 4.2 + CPU PROXY</p>
+        <h1 data-i18n="hero_title">Certified 3D worlds for VLM grounding.</h1>
         <p class="hero-lead" data-i18n="hero_lead">
-          VLMs hallucinate 96–100% of the time behind occluders. LucidWorld builds paired 3D counterfactual scenes, projects real 6DoF BOP CAD benchmarks, and certifies every label fail-closed—cutting hallucination across Gemma 4, Qwen 3.5, and Ministral 3 with zero vision weights changed.
+          Procedural Blender Cycles and real 6DoF BOP scenes, verified fail-closed by a 4-layer G-V-O-L pixel certifier. Zero vision weights changed.
         </p>
 
         <div class="hero-actions">
-          <a class="btn-primary" href="https://github.com/B143KC47/lucidworld" target="_blank" rel="noopener">
-            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.38 6.84 9.74.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/>
-            </svg>
+          <a class="btn-pill" href="#quickstart" data-i18n="cta_start">Get Started</a>
+          <a class="btn-ghost" href="https://github.com/B143KC47/lucidworld" target="_blank" rel="noopener">
             <span data-i18n="cta_github">GitHub</span>
+            <span aria-hidden="true">↗</span>
           </a>
-          <a class="link-quiet" href="https://lucid-gemma.lovable.app" target="_blank" rel="noopener">
+          <a class="btn-ghost" href="https://lucid-gemma.lovable.app" target="_blank" rel="noopener">
             <span data-i18n="cta_lab">Live 3-Family Lab</span>
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true">↗</span>
           </a>
-          <a class="link-quiet" href="#quickstart">
-            <span data-i18n="cta_start">30s CPU Quickstart</span>
-          </a>
-        </div>
-
-        <div class="hero-meta">
-          <span><strong>39K+</strong> <span data-i18n="stat_1_short">LOC Engine</span></span>
-          <span><strong>4-Layer</strong> <span data-i18n="stat_2_short">G-V-O-L Proof</span></span>
-          <span><strong>185+</strong> <span data-i18n="stat_3_short">CPU Unit Tests</span></span>
-          <span><strong>0</strong> <span data-i18n="stat_4_short">Vision Weights Edited</span></span>
         </div>
       </div>
     </section>
 
-    <section id="bundles" class="section" style="padding-top:16px">
+    <section id="bundles" class="stage">
       <div class="container">
-        <div class="tab-bar" role="tablist" aria-label="Counterfactual bundle families">
-          <button type="button" class="tab-btn" role="tab" data-bundle="a" aria-selected="true" data-i18n="tab_a">Bundle A · Occlusion</button>
-          <button type="button" class="tab-btn" role="tab" data-bundle="b" aria-selected="false" data-i18n="tab_b">Bundle B · Reference Frame</button>
-          <button type="button" class="tab-btn" role="tab" data-bundle="c" aria-selected="false" data-i18n="tab_c">Bundle C · Sliver Boundary</button>
-          <button type="button" class="tab-btn" role="tab" data-bundle="p" aria-selected="false" data-i18n="tab_p">Cycles Pipeline</button>
+        <div class="tab-bar">
+          <div class="tab-list" role="tablist" aria-label="Counterfactual bundle families">
+            <button type="button" class="tab-btn" role="tab" data-bundle="a" aria-selected="true" data-i18n="tab_a">01 Occlusion</button>
+            <button type="button" class="tab-btn" role="tab" data-bundle="b" aria-selected="false" data-i18n="tab_b">02 Frame Flip</button>
+            <button type="button" class="tab-btn" role="tab" data-bundle="c" aria-selected="false" data-i18n="tab_c">03 Sliver</button>
+            <button type="button" class="tab-btn" role="tab" data-bundle="p" aria-selected="false" data-i18n="tab_p">04 Pipeline</button>
+          </div>
+          <span class="stage-stats" data-i18n="stage_stats">39K+ LOC · 185+ CPU TESTS · 0 VISION WEIGHTS EDITED</span>
         </div>
 
         <div id="bundle-grid" class="bundle-grid"></div>
@@ -117,65 +108,73 @@
 
     <section id="gvol" class="section">
       <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="gvol_title">4-Layer Fail-Closed G-V-O-L Certifier</h2>
-          <p class="section-desc" data-i18n="gvol_desc">
-            Borderline occlusions, faint shadow leaks, synonym ambiguity, and unlicensed meshes are dropped automatically before a single sample is exported.
-          </p>
-        </div>
+        <p class="section-kicker">01 / SPECIFICATION</p>
+        <h2 data-i18n="gvol_title">4-Layer G-V-O-L Certifier</h2>
+        <p class="section-desc" data-i18n="gvol_desc">
+          Borderline occlusions, faint shadow leaks, synonym ambiguity, and unlicensed meshes are dropped fail-closed before export.
+        </p>
 
-        <div class="gvol-grid">
-          <article class="gvol-item">
-            <h3><span class="gvol-letter">G</span> <span data-i18n="g_title">Geometry &amp; Referent Uniqueness</span></h3>
-            <p data-i18n="g_body">Enforces yaw margins, lateral clearance, directed-anchor observer geometry, 1D x-IoU separation, triangle budgets, and synonym collision checks.</p>
-            <div class="gvol-spec">yaw &gt;= 18° · lateral &gt;= 0.15m · x_iou &lt;= 0.10 · tris &lt;= 25,000</div>
-          </article>
+        <div class="spec-list">
+          <div class="spec-row">
+            <span class="spec-key">G</span>
+            <span class="spec-name" data-i18n="g_title">Geometry &amp; Uniqueness</span>
+            <div class="spec-body">
+              <p data-i18n="g_body">Enforces yaw margins, lateral clearance, directed-anchor geometry, 1D x-IoU separation, triangle budgets, and synonym collision checks.</p>
+              <div class="spec-rule">yaw &gt;= 18° · lateral &gt;= 0.15m · x_iou &lt;= 0.10 · tris &lt;= 25,000</div>
+            </div>
+          </div>
 
-          <article class="gvol-item">
-            <h3><span class="gvol-letter">V</span> <span data-i18n="v_title">Post-Resize Visibility</span></h3>
-            <p data-i18n="v_body">Measures the largest 4-connected component on the resized VLM grid and rejects ambiguous (0, 15%) micro-slivers fail-closed.</p>
-            <div class="gvol-spec">clear [0.45, 1.00] · sliver [0.15, 0.45) &amp; rms &gt;= 0.14 · &gt;= 28x28px · hidden == 0px</div>
-          </article>
+          <div class="spec-row">
+            <span class="spec-key">V</span>
+            <span class="spec-name" data-i18n="v_title">Post-Resize Visibility</span>
+            <div class="spec-body">
+              <p data-i18n="v_body">Measures the largest 4-connected component on the resized VLM grid and rejects ambiguous (0, 15%) micro-slivers fail-closed.</p>
+              <div class="spec-rule">clear [0.45, 1.00] · sliver [0.15, 0.45) &amp; rms &gt;= 0.14 · comp &gt;= 28x28px · hidden == 0px</div>
+            </div>
+          </div>
 
-          <article class="gvol-item">
-            <h3><span class="gvol-letter">O</span> <span data-i18n="o_title">Dual-Stage Deletion Pixel Proof</span></h3>
-            <p data-i18n="o_body">Renders every hidden scene twice (target present vs. structurally deleted) and bounds pixel diff before and after JPEG encoding.</p>
-            <div class="gvol-spec">O-Exact: max_u8 == 0 · O-Approx: mean &lt;= 0.5, p99 &lt;= 2.0, patch16 &lt;= 2.0, max_u8 &lt;= 8</div>
-          </article>
+          <div class="spec-row">
+            <span class="spec-key">O</span>
+            <span class="spec-name" data-i18n="o_title">Deletion Pixel Proof</span>
+            <div class="spec-body">
+              <p data-i18n="o_body">Renders every hidden scene twice (target present vs. structurally deleted) and bounds pixel diff before and after JPEG encoding.</p>
+              <div class="spec-rule">O-Exact: max_u8 == 0 · O-Approx: mean &lt;= 0.5, p99 &lt;= 2.0, patch16 &lt;= 2.0, max_u8 &lt;= 8</div>
+            </div>
+          </div>
 
-          <article class="gvol-item">
-            <h3><span class="gvol-letter">L</span> <span data-i18n="l_title">Licensing &amp; Provenance</span></h3>
-            <p data-i18n="l_body">Enforces a permissive license allowlist and 64-hex SHA-256 checksums for every PBR mesh, surface texture, and 2K HDRI asset.</p>
-            <div class="gvol-spec">{CC0-1.0, CC-BY-4.0, MIT, Apache-2.0} · sha256 == 64-hex</div>
-          </article>
+          <div class="spec-row">
+            <span class="spec-key">L</span>
+            <span class="spec-name" data-i18n="l_title">Licensing &amp; Provenance</span>
+            <div class="spec-body">
+              <p data-i18n="l_body">Enforces a permissive license allowlist and 64-hex SHA-256 checksums for every PBR mesh, surface texture, and 2K HDRI asset.</p>
+              <div class="spec-rule">{CC0-1.0, CC-BY-4.0, MIT, Apache-2.0} · sha256 == 64-hex</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="quickstart" class="section">
       <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="qs_title">Run in 30 Seconds on Pure CPU</h2>
-          <p class="section-desc" data-i18n="qs_desc">
-            Core certification, bundle validation, split firewalls, and the raycast proxy need only numpy and Pillow—no Blender or GPU required.
-          </p>
-        </div>
+        <p class="section-kicker">02 / QUICKSTART</p>
+        <h2 data-i18n="qs_title">Run in 30 seconds on CPU</h2>
+        <p class="section-desc" data-i18n="qs_desc">
+          Core certification, bundle validation, split firewalls, and the raycast proxy require only numpy and Pillow.
+        </p>
 
-        <div class="tab-bar" role="tablist" aria-label="Code examples">
-          <button type="button" class="tab-btn" role="tab" data-code="cli" aria-selected="true" data-i18n="qs_tab_cli">CLI Demo (CPU)</button>
-          <button type="button" class="tab-btn" role="tab" data-code="py" aria-selected="false" data-i18n="qs_tab_py">Python API</button>
-          <button type="button" class="tab-btn" role="tab" data-code="cloud" aria-selected="false" data-i18n="qs_tab_cloud">Blender &amp; Modal CUDA</button>
-          <button type="button" class="tab-btn" role="tab" data-code="audit" aria-selected="false" data-i18n="qs_tab_audit">Leakage Firewall</button>
+        <div class="tab-bar">
+          <div class="tab-list" role="tablist" aria-label="Code examples">
+            <button type="button" class="tab-btn" role="tab" data-code="cli" aria-selected="true" data-i18n="qs_tab_cli">CLI Demo</button>
+            <button type="button" class="tab-btn" role="tab" data-code="py" aria-selected="false" data-i18n="qs_tab_py">Python API</button>
+            <button type="button" class="tab-btn" role="tab" data-code="cloud" aria-selected="false" data-i18n="qs_tab_cloud">Blender / Modal</button>
+            <button type="button" class="tab-btn" role="tab" data-code="audit" aria-selected="false" data-i18n="qs_tab_audit">Audit CLI</button>
+          </div>
         </div>
 
         <div class="code-shell">
           <div class="code-header">
             <span id="code-filename" class="code-filename">terminal · 30s pure-CPU verification</span>
             <button type="button" class="copy-btn" data-copy-target="code-content">
-              <svg class="icon" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
               <span class="copy-text" data-i18n="copy_label">Copy</span>
             </button>
           </div>
@@ -186,49 +185,48 @@
 
     <section id="results" class="section">
       <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="res_title">Proven Across 3 Frontier VLM Families</h2>
-          <p class="section-desc" data-i18n="res_desc">
-            Post-trained with LM-only LoRA + WiSE-FT on LucidWorld data while keeping every vision encoder and projector weight bit-identically frozen.
-          </p>
-        </div>
+        <p class="section-kicker">03 / BENCHMARKS</p>
+        <h2 data-i18n="res_title">Three frontier VLM families</h2>
+        <p class="section-desc" data-i18n="res_desc">
+          Post-trained with LM-only LoRA + WiSE-FT on LucidWorld data while keeping every vision encoder weight bit-identically frozen.
+        </p>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th data-i18n="col_model">Model (Vision Frozen)</th>
+                <th data-i18n="col_model">Model</th>
                 <th data-i18n="col_arch">Architecture</th>
-                <th data-i18n="col_tless">T-LESS (Real Val)</th>
-                <th data-i18n="col_ycbv">Held-Out YCB-V</th>
+                <th data-i18n="col_tless">T-LESS</th>
+                <th data-i18n="col_ycbv">YCB-V</th>
                 <th data-i18n="col_cf">CF-Synth</th>
-                <th data-i18n="col_home">RoboSpatial-Home</th>
-                <th data-i18n="col_gc">General-Check</th>
+                <th data-i18n="col_home">Home</th>
+                <th data-i18n="col_gc">General</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><a href="https://huggingface.co/BlackCat1337/lucidgemma" target="_blank" rel="noopener"><strong>LucidGemma</strong></a></td>
-                <td>Gemma-4 26B MoE (<span class="metric-mono">λ=0.70</span>)</td>
-                <td><span class="metric-strong">+9.51 pp</span> (<span class="metric-mono">U+ -29.03 pp</span>)</td>
+                <td><a href="https://huggingface.co/BlackCat1337/lucidgemma" target="_blank" rel="noopener">LucidGemma</a></td>
+                <td>Gemma-4 26B MoE <span class="metric-mono">λ=0.70</span></td>
+                <td><span class="metric-strong">+9.51 pp</span> <span class="metric-mono">(U+ -29.03)</span></td>
                 <td><span class="metric-strong">+6.04 pp</span></td>
                 <td><span class="metric-mono">+1.56 pp</span></td>
                 <td><span class="metric-mono">-0.44 pp</span></td>
                 <td><span class="metric-mono">148 → 149/150</span></td>
               </tr>
               <tr>
-                <td><a href="https://huggingface.co/BlackCat1337/lucid-qwen35-9b" target="_blank" rel="noopener"><strong>LucidQwen-9B</strong></a></td>
-                <td>Qwen3.5-9B GatedDeltaNet (<span class="metric-mono">λ=1.00</span>)</td>
-                <td><span class="metric-mono">U+ -22.58 pp · F+ 0.00%</span></td>
+                <td><a href="https://huggingface.co/BlackCat1337/lucid-qwen35-9b" target="_blank" rel="noopener">LucidQwen-9B</a></td>
+                <td>Qwen3.5-9B GatedDeltaNet <span class="metric-mono">λ=1.00</span></td>
+                <td><span class="metric-mono">U+ -22.58 · F+ 0.00%</span></td>
                 <td><span class="metric-strong">+10.52 pp</span></td>
                 <td><span class="metric-strong">+52.50 pp</span></td>
                 <td><span class="metric-strong">+11.40 pp</span></td>
                 <td><span class="metric-mono">111 → 116/150</span></td>
               </tr>
               <tr>
-                <td><a href="https://huggingface.co/BlackCat1337/lucid-ministral3-14b" target="_blank" rel="noopener"><strong>LucidMinistral-14B</strong></a></td>
-                <td>Ministral-3 14B Pixtral (<span class="metric-mono">λ=0.85</span>)</td>
-                <td><span class="metric-strong">+13.33 pp</span> item (<span class="metric-mono">F+ 0.00%</span>)</td>
+                <td><a href="https://huggingface.co/BlackCat1337/lucid-ministral3-14b" target="_blank" rel="noopener">LucidMinistral-14B</a></td>
+                <td>Ministral-3 14B Pixtral <span class="metric-mono">λ=0.85</span></td>
+                <td><span class="metric-strong">+13.33 pp</span> <span class="metric-mono">(F+ 0.00%)</span></td>
                 <td><span class="metric-mono">+2.08 pp</span></td>
                 <td><span class="metric-strong">+31.67 pp</span></td>
                 <td><span class="metric-strong">+3.95 pp</span></td>
@@ -239,9 +237,9 @@
         </div>
 
         <p class="limitation-note">
-          <strong data-i18n="limitation_lead">Open limitation:</strong>
+          <strong data-i18n="limitation_lead">Open limitation —</strong>
           <span data-i18n="limitation_body">
-            Structured 3D occlusion grounding transferred reliably across all three architectures with zero vision-weight edits, while free-form abstention on completely hidden objects (hidden_abstain /24 in 3-judge blinded OpenRouter OCID grading) remained difficult (5→1 Gemma, 0→0 Qwen, 5→3 Ministral).
+            Structured 3D occlusion grounding transferred across all three architectures, while free-form abstention on completely hidden objects (hidden_abstain /24 in 3-judge blinded OpenRouter OCID grading) remained difficult (5→1 Gemma, 0→0 Qwen, 5→3 Ministral).
           </span>
         </p>
       </div>
@@ -249,18 +247,13 @@
 
     <section id="citation" class="section">
       <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="cite_title">Citation</h2>
-        </div>
+        <p class="section-kicker">04 / CITATION</p>
+        <h2 data-i18n="cite_title">BibTeX</h2>
 
         <div class="code-shell">
           <div class="code-header">
             <span class="code-filename">lucidworld.bib</span>
             <button type="button" class="copy-btn" data-copy-target="bibtex-content">
-              <svg class="icon" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
               <span class="copy-text" data-i18n="copy_label">Copy</span>
             </button>
           </div>
@@ -277,7 +270,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span data-i18n="footer_note">LucidWorld · Apache-2.0 · Zero vendored non-permissive assets.</span>
+      <span data-i18n="footer_note">LucidWorld · Apache-2.0</span>
       <div class="footer-links">
         <a href="https://github.com/B143KC47/lucidworld" target="_blank" rel="noopener">GitHub</a>
         <a href="https://lucid-gemma.lovable.app" target="_blank" rel="noopener">Live Lab</a>

@@ -4,30 +4,22 @@
 
   const I18N = {
     en: {
-      nav_gallery: "Bundles",
-      nav_gvol: "G-V-O-L",
+      nav_gallery: "Demos",
+      nav_gvol: "Spec",
       nav_quickstart: "Quickstart",
       nav_results: "Results",
-      nav_cite: "Cite",
-      eyebrow: "Apache-2.0 · Blender 4.2 Cycles CUDA + Pure-CPU Proxy",
-      hero_title: "Certified 3D counterfactual worlds for VLM spatial grounding.",
+      eyebrow: "LUCIDWORLD · APACHE-2.0 · BLENDER 4.2 + CPU PROXY",
+      hero_title: "Certified 3D worlds for VLM grounding.",
       hero_lead:
-        "VLMs hallucinate 96–100% of the time behind occluders. LucidWorld builds paired 3D counterfactual scenes, projects real 6DoF BOP CAD benchmarks, and certifies every label fail-closed—cutting hallucination across Gemma 4, Qwen 3.5, and Ministral 3 with zero vision weights changed.",
+        "Procedural Blender Cycles and real 6DoF BOP scenes, verified fail-closed by a 4-layer G-V-O-L pixel certifier. Zero vision weights changed.",
       cta_github: "GitHub",
       cta_lab: "Live 3-Family Lab",
-      cta_start: "30s CPU Quickstart",
-      stat_1_short: "LOC Engine",
-      stat_2_short: "G-V-O-L Proof",
-      stat_3_short: "CPU Unit Tests",
-      stat_4_short: "Vision Weights Edited",
-      gallery_tag: "Interactive Bundle Explorer",
-      gallery_title: "Photoreal Counterfactual Bundles (Blender 4.2 Cycles)",
-      gallery_desc:
-        "Switch between certified counterfactual bundle families below. Every hidden observation passes dual-stage deletion pixel proofs before entering training or evaluation.",
-      tab_a: "Bundle A · Occlusion",
-      tab_b: "Bundle B · Reference Frame",
-      tab_c: "Bundle C · Sliver Boundary",
-      tab_p: "Cycles Pipeline",
+      cta_start: "Get Started",
+      stage_stats: "39K+ LOC · 185+ CPU TESTS · 0 VISION WEIGHTS EDITED",
+      tab_a: "01 Occlusion",
+      tab_b: "02 Frame Flip",
+      tab_c: "03 Sliver",
+      tab_p: "04 Pipeline",
       gvol_tag: "Formal Verification",
       gvol_title: "4-Layer Fail-Closed G-V-O-L Certifier",
       gvol_desc:
@@ -163,30 +155,22 @@
     },
 
     zh: {
-      nav_gallery: "反事实案例",
-      nav_gvol: "G-V-O-L",
-      nav_quickstart: "极速上手",
-      nav_results: "三架构实测",
-      nav_cite: "引用",
-      eyebrow: "Apache-2.0 · Blender 4.2 Cycles CUDA + 纯 CPU 代理",
-      hero_title: "面向 VLM 空间接地与遮挡拒答的可验证 3D 反事实世界引擎。",
+      nav_gallery: "案例",
+      nav_gvol: "规范",
+      nav_quickstart: "快速开始",
+      nav_results: "实测",
+      eyebrow: "LUCIDWORLD · APACHE-2.0 · BLENDER 4.2 + CPU 代理",
+      hero_title: "可验证的 3D 反事实世界引擎。",
       hero_lead:
-        "面对物理遮挡物体，主流 VLM 瞎猜率高达 96%–100%。LucidWorld 构建配对 3D 反事实场景、投影真实 6DoF BOP CAD 基准并通过四层 G-V-O-L 认证，在零改动视觉权重下横跨 Gemma 4、Qwen 3.5 与 Ministral 3 削减遮挡幻觉。",
+        "程序化 Blender Cycles 与真实 6DoF BOP 场景，经四层 G-V-O-L 像素级认证。零改动视觉编码器权重。",
       cta_github: "GitHub",
       cta_lab: "在线三家族实验台",
-      cta_start: "30 秒 CPU 上手",
-      stat_1_short: "核心代码行数",
-      stat_2_short: "G-V-O-L 认证",
-      stat_3_short: "纯 CPU 单测",
-      stat_4_short: "视觉权重改动",
-      gallery_tag: "交互式反事实案例库",
-      gallery_title: "Blender 4.2 Cycles 写实反事实 Bundle",
-      gallery_desc:
-        "点击下方标签切换四组核心反事实家族。每张隐藏状态图像在进入训练或评测前，都必须通过双阶段结构删除像素证明。",
-      tab_a: "Bundle A · 遮挡对照",
-      tab_b: "Bundle B · 参考系翻转",
-      tab_c: "Bundle C · 露边边界",
-      tab_p: "Cycles 渲染管线",
+      cta_start: "快速开始",
+      stage_stats: "39K+ 代码 · 185+ 纯 CPU 单测 · 0 视觉权重改动",
+      tab_a: "01 遮挡对照",
+      tab_b: "02 参考系翻转",
+      tab_c: "03 露边边界",
+      tab_p: "04 渲染管线",
       gvol_tag: "形式化认证引擎",
       gvol_title: "四层 Fail-Closed G-V-O-L 认证器",
       gvol_desc:
@@ -322,30 +306,22 @@
     },
 
     ja: {
-      nav_gallery: "バンドル",
-      nav_gvol: "G-V-O-L",
-      nav_quickstart: "クイックスタート",
-      nav_results: "実証結果",
-      nav_cite: "引用",
-      eyebrow: "Apache-2.0 · Blender 4.2 Cycles CUDA + CPU プロキシ",
-      hero_title: "VLM 空間グラウンディングのための検証済み 3D 反事実ワールドエンジン。",
+      nav_gallery: "デモ",
+      nav_gvol: "仕様",
+      nav_quickstart: "開始",
+      nav_results: "結果",
+      eyebrow: "LUCIDWORLD · APACHE-2.0 · BLENDER 4.2 + CPU プロキシ",
+      hero_title: "検証済み 3D 反事実ワールドエンジン。",
       hero_lead:
-        "物理的に遮蔽された物体に対し、既存 VLM の 96–100% がハルシネーションを起こします。LucidWorld は 3D 反事実シーンと実世界 6DoF BOP CAD を 4 層 G-V-O-L で厳密証明し、視覚重みゼロ変更で 3 系統の誤答を削減します。",
+        "Blender Cycles と実世界 6DoF BOP を 4 層 G-V-O-L で厳密証明。視覚重みの変更ゼロで誤答を削減。",
       cta_github: "GitHub",
       cta_lab: "ライブ診断ラボ",
-      cta_start: "30秒 CPU クイックスタート",
-      stat_1_short: "エンジン行数",
-      stat_2_short: "G-V-O-L 証明",
-      stat_3_short: "CPU 単体テスト",
-      stat_4_short: "視覚重み変更",
-      gallery_tag: "インタラクティブ・バンドル一覧",
-      gallery_title: "フォトリアル反事実バンドル（Blender 4.2 Cycles）",
-      gallery_desc:
-        "タブを切り替えて検証済み反事実ファミリーを確認できます。すべての隠蔽シーンは二段階構造削除ピクセル証明を通過しています。",
-      tab_a: "Bundle A · 遮蔽対照",
-      tab_b: "Bundle B · 座標系反転",
-      tab_c: "Bundle C · 部分露出境界",
-      tab_p: "Cycles パイプライン",
+      cta_start: "はじめる",
+      stage_stats: "39K+ LOC · 185+ CPU テスト · 視覚重み変更 0",
+      tab_a: "01 遮蔽対照",
+      tab_b: "02 座標反転",
+      tab_c: "03 部分露出",
+      tab_p: "04 パイプライン",
       gvol_tag: "形式的検証",
       gvol_title: "4層フェイルクローズド G-V-O-L 検証器",
       gvol_desc:
@@ -585,7 +561,7 @@ pytest -q`,
       .map(
         (c) => `
       <figure class="render-figure">
-        <img src="${c.img}" alt="${c.alt}" loading="lazy">
+        <img src="${c.img}" alt="${c.alt}">
         <figcaption class="render-meta">
           <div class="render-title">
             <span>${c.title}</span>
@@ -629,9 +605,7 @@ pytest -q`,
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    const savedTheme =
-      localStorage.getItem("lucidworld_theme") ||
-      (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const savedTheme = localStorage.getItem("lucidworld_theme") || "dark";
     applyTheme(savedTheme);
 
     const themeBtn = document.getElementById("theme-toggle");
